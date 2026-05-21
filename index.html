@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godot 4 Web Game Room</title>
+    <script src="/coi-serviceworker.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Dự Án Game Godot 4 <span>(Bản Thử Nghiệm Sớm)</span></h1>
+        </header>
+
+        <div class="canvas-wrapper">
+            <canvas id="canvas">
+                Trình duyệt của bạn không hỗ trợ WebGL.
+            </canvas>
+        </div>
+
+        <footer class="game-footer">
+            <p>Trạng thái: Chạy thử nghiệm nội bộ (Local Environment)</p>
+        </footer>
+    </div>
+
+    <script src="/godot-engine/index.js"></script>
+    <script>
+        const canvas = document.getElementById('canvas');
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+
+        const godot = new Engine({
+            "args": [],
+            "canvasResizePolicy": 0,
+            "executable": "godot-engine/index",
+            "fscache": true,
+            "gdextensionInitialize": null,
+        });
+
+        godot.startGame();
+    </script>
+</body>
+
+</html>
